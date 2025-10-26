@@ -20,7 +20,8 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.unimart.app"
+      "package": "com.unimart.app",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "output": "static",
