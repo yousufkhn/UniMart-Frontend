@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "956364510983",
+    "project_id": "unimart-yousuf",
+    "storage_bucket": "unimart-yousuf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:956364510983:android:5fae8ab912de2fba2217a2",
+        "android_client_info": {
+          "package_name": "com.unimart.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "956364510983-ht6sgcn5pavmkieuhe3uel51u95r5a5e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.unimart.app",
+            "certificate_hash": "ed06b5a7cba642ed62c6b38f543e818a96bca9b2"
+          }
+        },
+        {
+          "client_id": "956364510983-kmitlnagte8ulfvepbeo30r5anqvn0ec.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD43QhwKpeUOqUBPFX6enBjO68Pm6QYjLc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "956364510983-kmitlnagte8ulfvepbeo30r5anqvn0ec.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
