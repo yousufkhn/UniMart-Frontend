@@ -3,19 +3,23 @@ import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { auth } from '../firebaseConfig';
+import { auth } from '../../firebaseConfig';
+
+const webClientId = process.env.WEB_CLIENT_ID;
 
 export const useAuthStore = create(
   persist(
     (set) => ({
-      user: null,
-      setUser: (user) => set({ user }),
-      clearUser: () => set({ user: null }),
+      firebaseUser: null,
+      dbUser: null,
+      isOnboarded: false,
+      setUser: (user) => set({ firebaseUser: user }),
+      clearUser: () => set({ firebaseUser: null }),
 
       signInWithGoogleNative: async () => {
         try {
           GoogleSignin.configure({
-            webClientId: '956364510983-kmitlnagte8ulfvepbeo30r5anqvn0ec.apps.googleusercontent.com',
+            webClientId: webClientId,
             offlineAccess: false,
           });
 
@@ -42,14 +46,14 @@ export const useAuthStore = create(
 
           const credential = GoogleAuthProvider.credential(idToken);
           const userCredential = await signInWithCredential(auth, credential);
-
+          console.log('Firebase signInWithCredential userCredential:', userCredential);
           const user = {
             uid: userCredential.user.uid,
             email: userCredential.user.email,
             displayName: userCredential.user.displayName,
             photoURL: userCredential.user.photoURL,
           };
-          set({ user });
+          set({ firebaseUser: user });
           return { success: true, user };
         } catch (err) {
           console.warn('Google sign-in error:', err?.message || String(err));
@@ -61,7 +65,7 @@ export const useAuthStore = create(
         try {
           await GoogleSignin.signOut();
           await auth.signOut();
-          set({ user: null });
+          set({ firebaseUser: null });
           return { success: true };
         } catch (err) {
           return { success: false, error: err?.message || String(err) };

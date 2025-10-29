@@ -1,21 +1,12 @@
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Button, Image, StyleSheet, Text, View } from "react-native";
-import { useAuthStore } from '../auth/useAuthStore';
 import "../global.css";
+import { useAuthStore } from '../store/auth/useAuthStore';
 
 export default function Login() {
-  const { user, signInWithGoogleNative, signOutGoogle } = useAuthStore();
+  const { firebaseUser, signInWithGoogleNative, signOutGoogle } = useAuthStore();
+  const user = firebaseUser
   const webClientId = process.env.WEB_CLIENT_ID;
-
-
-  useEffect(() => {
-
-  GoogleSignin.configure({
-    webClientId: webClientId,
-    offlineAccess: false,
-    });
-  }, []);
 
   const onSignIn = async () => {
     const res = await signInWithGoogleNative();
