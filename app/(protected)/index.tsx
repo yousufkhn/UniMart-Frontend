@@ -1,23 +1,10 @@
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Button, Image, StyleSheet, Text, View } from "react-native";
 import { useAuthStore } from '../../auth/useAuthStore';
 import "../../global.css";
 
 export default function Index() {
-  const { user, signInWithGoogleNative, signOutGoogle } = useAuthStore();
-
-  useEffect(() => {
-    GoogleSignin.configure({
-      webClientId: '956364510983-kmitlnagte8ulfvepbeo30r5anqvn0ec.apps.googleusercontent.com',
-      offlineAccess: false,
-    });
-  }, []);
-
-  const onSignIn = async () => {
-    const res = await signInWithGoogleNative();
-    if (!res.success) console.warn('Google sign-in failed:', res.error);
-  };
+  const { user, signOutGoogle } = useAuthStore();
 
   const onSignOut = async () => {
     const res = await signOutGoogle();
@@ -35,7 +22,6 @@ export default function Index() {
       ) : (
         <>
           <Text style={styles.text}>Not signed in</Text>
-          <Button title="Sign in with Google" onPress={onSignIn} />
         </>
       )}
     </View>
