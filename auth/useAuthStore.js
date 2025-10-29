@@ -1,4 +1,3 @@
-// ...existing code...
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
@@ -75,4 +74,3 @@ export const useAuthStore = create(
     }
   )
 );
-// ...existing code...

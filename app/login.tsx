@@ -6,11 +6,14 @@ import "../global.css";
 
 export default function Login() {
   const { user, signInWithGoogleNative, signOutGoogle } = useAuthStore();
+  const webClientId = process.env.WEB_CLIENT_ID;
+
 
   useEffect(() => {
-    GoogleSignin.configure({
-      webClientId: '956364510983-kmitlnagte8ulfvepbeo30r5anqvn0ec.apps.googleusercontent.com',
-      offlineAccess: false,
+
+  GoogleSignin.configure({
+    webClientId: webClientId,
+    offlineAccess: false,
     });
   }, []);
 
